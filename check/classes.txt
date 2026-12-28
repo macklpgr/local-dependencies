@@ -1,0 +1,13 @@
+one relation, l=4: d=3 h=[1, 5, 5, 1] N=27 3^d=27
+one relation, l=6: d=5 h=[1, 7, 22, 22, 7, 1] N=303 3^d=243
+one relation, l=8: d=7 h=[1, 9, 37, 93, 93, 37, 9, 1] N=3307 3^d=2187
+3-cube: d=3 h=[1, 5, 5, 1] N=27 3^d=27
+4-cube: d=4 h=[1, 12, 14, 12, 1] N=81 3^d=81
+cube + hexagon: d=5 h=[1, 9, 26, 26, 9, 1] N=351 3^d=243
+l=6 + segment: d=6 h=[1, 8, 29, 44, 29, 8, 1] N=909 3^d=729
+cube + square: d=5 h=[1, 7, 16, 16, 7, 1] N=243 3^d=243
+rows: 985
+tight degrees: 187
+polytopes: 224
+bases: 1722
+PASS

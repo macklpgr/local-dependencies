@@ -1,0 +1,671 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=30mm,top=27mm,bottom=28mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,microtype,fancyhdr,xcolor}
+\usepackage[unicode=true,colorlinks=true,bookmarksopen=true]{hyperref}
+\definecolor{charcoal}{HTML}{242424}
+\definecolor{slate}{HTML}{494949}
+\hypersetup{pdftitle={Kalai's face bound from local linear dependencies},
+ pdfauthor={Mack Grenfell},
+ pdfsubject={Random sign interpolation on centrally symmetric fans},
+ linkcolor=charcoal,citecolor=charcoal,urlcolor=charcoal}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{slate}\small\itshape Kalai's face bound from local linear dependencies}
+\fancyhead[R]{\color{slate}\small\thepage}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\newtheoremstyle{paper}{8pt}{8pt}{\itshape}{}{\color{charcoal}\bfseries}{.}{.5em}{}
+\theoremstyle{paper}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathcal E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\dto}[1]{\href{https://doi.org/#1}{doi #1}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.4ex plus -.4ex minus -.2ex}{1.1ex plus .2ex}{\normalfont\large\bfseries\color{charcoal}}}
+\makeatother
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=8000\clubpenalty=8000\raggedbottom
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\linespread{1.065}
+\begin{document}
+\thispagestyle{first}
+\begingroup\setlength{\parindent}{0pt}
+{\fontsize{23}{27}\selectfont\bfseries Kalai's face bound from\\local linear dependencies\par}
+\vspace{8pt}
+{\large Mack Grenfell\hfill{\normalsize 28 December 2026}\par}
+\endgroup\vspace{11pt}
+\noindent
+\begingroup\small\textbf{Abstract.}
+Let $P$ be a centrally symmetric $d$-polytope with $d+r$ antipodal vertex pairs.
+We prove that $P$ has at least $3^d$ nonempty faces if every proper face of
+dimension less than $1500r-1$ is a simplex. The conclusion is strict for $r>0$.
+A local form replaces $r$ by the dimension of a space of dependencies near
+each face and allows an arbitrary number of vertices. We bound the correction
+from toric to ordinary face counts by constructing negative eigenvectors for
+central symmetry. The construction projects successively along faces of cones
+and uses random sign changes to interpolate across distinct choices of faces.
+\par\endgroup
+
+\section{The face count}
+
+Let $N(P)$ count all nonempty faces, including $P$. Kalai's conjecture
+\cite{kalai} asks for $N(P)\ge3^d$ whenever $P$ is a centrally symmetric
+$d$-polytope. Put its center at the origin, work in its linear span and
+write its vertices as $\pm u_i$, $1\le i\le m$. A proper face never
+contains both vertices in a pair. The \emph{rank} of a face is one plus
+its dimension, the dimension of the cone on that face. An empty face
+has rank zero.
+
+\begin{theorem}\label{thm:global}
+Suppose $m=d+r$, and every proper face of rank less than $1500r$
+is a simplex. Then $N(P)\ge3^d$, with equality exactly for linear
+images of the cross-polytope. The dual assertion holds as well.
+\end{theorem}
+The constant is chosen for a short estimate. For fixed $r$ the
+hypothesis concerns faces of bounded rank as $d$ grows. The number
+of higher ranks with possible nonsimplices is unrestricted.
+There is no rationality hypothesis.
+
+The simplicial case follows from the centrally symmetric $h$-vector
+bound, as recalled below. Other known cases include unconditional and
+locally anti-blocking polytopes \cite{sanyal} and all centrally symmetric
+polytopes in dimension five \cite{dlf}. Our hypothesis uses neither
+coordinate symmetries nor a prescribed low dimension. The unrestricted
+conjecture remains open here.
+
+The proof uses two facts about the toric $h$-polynomial. Its excess at
+two over $3^d$ measures the negative eigenspaces of the involution on
+combinatorial intersection cohomology. Its excess over $N(P)$ counts
+local contributions of nonsimplex faces. We compare these quantities
+by identifying families of negative classes that can be tested separately
+on different faces. It is important that the local tests need not all
+use the same flag.
+
+\section{A local form}
+
+A \emph{base} is a nonsimplex proper face that is not a pyramid. The
+support $J(B)$ of a base $B$ is the set of unsigned vertex indices on $B$.
+For any $J\subseteq[m]$ write
+\[
+ W_J=\left\{\alpha\in\R^m:\ \sum_i\alpha_i u_i=0,\quad
+                      \alpha_i=0\ \text{for }i\notin J\right\}.
+\]
+A face $X$ containing $B$ is a \emph{pyramid extension} of $B$ if
+its cone is the direct sum of the cone on $B$ and independent rays
+from all remaining vertices of $X$. Include $B$ itself as an extension,
+and take only proper faces of $P$ throughout this definition.
+Let $A(B)$ be the union of the unsigned supports of all pyramid
+extensions of $B$. For $B$ of rank $c$, set
+\[
+ R(B)=\dim\!\!\sum_{\substack{J\text{ supports a base of rank }c\\
+                               J\cap A(B)\ne\varnothing}}\!\! W_J .
+\]
+The term $J=J(B)$ belongs to the sum. One may enlarge $A(B)$ to
+include all indices with a signed representative adjacent by an edge to
+every vertex of $B$, since this holds for every pyramid apex.
+
+\begin{theorem}\label{thm:local}
+If every base $B$ has rank $c\ge1500R(B)$, then $N(P)\ge3^d$, with
+equality exactly for linear images of the cross-polytope.
+\end{theorem}
+
+Since $\dim W_{[m]}=m-d$, Theorem~\ref{thm:local} implies
+Theorem~\ref{thm:global}. Duality follows by polarity, interchanging the
+empty and whole faces. The local criterion does not bound $m$. For
+example, let $l\ge1502$ be even and take the polar $P_0$ of the section
+of $[-1,1]^l$ by $\sum x_i=0$, in that hyperplane. Its vertex
+representatives are the projections of the coordinate vectors, with the
+only relation up to scale having all coefficients one. Each coordinate
+bound is irredundant, by setting one coordinate to $1$ and all others to
+$-1/(l-1)$ or taking the negative. Every nonsimplex face therefore uses
+all $l$ indices and has rank $l-1$. Such faces exist by the balanced
+cube vertices. Take the free sum of $P_0$ with an arbitrary centrally
+symmetric simplicial polytope in a complementary space. Its proper
+faces come from joins of proper faces of the two factors, allowing an
+empty factor, by restricting a supporting functional to the two spans.
+All bases still have rank $l-1$ and $R(B)=1$. The simplicial factor
+may have arbitrarily many vertices even in dimension two.
+\section{Two differences of face polynomials}
+
+Use the toric $h$-polynomial of the radial fan of a polytope about an
+interior point. For a $D$-polytope $X$ the conventions are
+\[
+ h_X(t)=\sum_{Y<X} g_Y(t)(t-1)^{D-1-\dim Y},\qquad
+ h_X(t)=\sum_{i=0}^{\lfloor D/2\rfloor}g_i(X)(t^i+\cdots+t^{D-i}),
+\]
+where $g_X(t)=\sum_i g_i(X)t^i$ and $g_\varnothing=1$.
+We use hard Lefschetz for real polytopes \cite{karu} and the
+combinatorial intersection cohomology interpretation as in
+\cite[Theorems 2.4--2.6]{braden}, with linear forms in degree one.
+In particular $g_0=1$, $g_i\ge0$, and $g_X=1$ on simplices.
+At $t=2$ the first sum counts the empty face in place of the whole
+polytope, so
+\begin{equation}\label{eq:cost}
+ h_P(2)-N(P)=\sum_{X<P}\bigl(g_X(2)-1\bigr).
+\end{equation}
+
+Every nonsimplex proper face $X$ has a unique decomposition as a
+pyramid extension of a base. Its linear relations are affine relations
+because a functional equals one on all its vertices. The vertices
+absent in every relation are exactly the pyramid apices. Deleting one
+such apex leaves a face by exposing the span of the other rays.
+Deleting all of them leaves precisely the union of the supports of
+the relations, which is still dependent and has no pyramid apex.
+Pyramiding leaves $g$ unchanged. Indeed for a pyramid $Y$ over $X$,
+induction in the first recursion gives $h_Y=g_X+t h_X$ by grouping
+proper subfaces of $X$ with their cones from the apex. The second
+recursion then gives $g_Y=g_X$. Write $L=|J(B)|$ and $t=L-c$
+for a base of rank $c$. By Bayer's upper bound \cite{bayer}, in its
+real form \cite[Theorem 1.3]{braden}, $g_i(B)\le\binom{i+t-1}i$.
+Thus each pyramid extension contributes at most
+\begin{equation}\label{eq:bayer}
+ g_B(2)-1\le 2^{c/2}\binom{c+t}t
+\end{equation}
+to \eqref{eq:cost}.
+
+Let $\Delta$ be the radial fan of $P$ and $\E$ its minimal extension
+sheaf. Central inversion of $\Delta$ lifts to an involution of $\E$ of degree
+zero, equal to the identity at the zero cone. To construct it, go up by
+dimension. On one cone of each antipodal pair choose an isomorphism that
+extends the one already given on the boundary, which exists by the
+uniqueness of the minimal extension, and use its inverse on the other
+cone. So the lift has square one. Let $H^-_j$ be the dimension of its
+negative eigenspace on degree $j$ of the reduced global sections.
+By A'Campo-Neuen \cite[Proposition 4.1 and Theorem 4.2]{acn},
+$2H^-_j=h_j(P)-\binom dj$. Symmetry of the coefficients gives
+\begin{equation}\label{eq:budget}
+ E=h_P(2)-3^d=2\sum_{j=0}^d2^{d-j}H^-_j.
+\end{equation}
+We shall bound \eqref{eq:cost} by $E/5$ under the local hypothesis.
+Equality in the face conjecture would then force $E=0$.
+As $h_1(P)=2m-d$ in positive dimension, this forces $m=d$. Such
+a polytope is a linear image of the cross-polytope, which has
+$3^d$ nonempty faces. The point case is immediate.
+\section{Sections and projection of fans}\label{sec:maps}
+
+We give the needed module arguments because the minimal extension
+sheaf is generally not a sheaf of rings. On a finite fan of pointed
+cones, $\E(\tau)$ denotes the stalk at a cone $\tau$, equivalently the
+sections over $\tau$ and its faces. It is free over the ring of polynomial
+functions on the span of $\tau$. Restriction to a subfan is surjective
+(flabbiness), and $\E(0)=\R$. A bar denotes quotient by the ideal of
+positive-degree polynomials on the ambient space, generated by its
+linear forms. For a nonzero cone $\tau$ restriction gives
+\[
+                      \overline{\E(\tau)}
+                  \simeq \overline{\E(\partial\tau)} .
+\]
+On a simplicial subfan the sheaf is canonically the sheaf of conewise
+polynomials. Its sections are the ordinary face ring with one variable
+per ray, normalized to value one at a chosen generator of that ray and
+zero at the others. See \cite[Sections 2.2 and 2.4]{braden}. We always
+use the actual generators or their linear projections.
+
+\begin{lemma}\label{lem:projection}
+Let $\sigma$ be a cone, $U=\Span\sigma$, and $\Lambda$ the fan
+of cones containing $\sigma$ projected modulo $U$. Choose a splitting
+of the ambient space extending $U^*$ to linear forms.
+On the cone $\eta$ projected from $\tau\supseteq\sigma$ set
+\[
+                       M(\eta)=\E(\tau)/(U^*)\E(\tau).
+\]
+For any linear functional on $\overline{\E(\sigma)}_p$ there is a
+degree $-p$ morphism $M\to\E_\Lambda$ inducing this functional at the
+zero cone. Restricting sections and applying this morphism gives a map
+on reduced sections of degree $-p$.
+\end{lemma}
+\begin{proof}
+The displayed quotients commute with restriction and form a diagram
+over the projected fan. Each stalk is free over the polynomial ring on
+the projected span, by freeness before reduction and the chosen
+splitting. Start at zero with the given functional, zero in other
+degrees. On each new cone, the image on its boundary of a homogeneous
+free generator has been determined on all faces. Lift this compatible
+boundary section by flabbiness of the target, in the prescribed degree,
+and extend polynomially. The resulting restriction map on sections
+kills multiples of the extended forms in $U^*$ and respects
+multiplication by all pullbacks of linear forms from the quotient.
+It therefore descends to reduced sections.
+\end{proof}
+
+For a fan with ray generators $v_i$, use formal variables $x_i$ of
+degree one. We call a family of degree-preserving linear maps from
+the polynomial ring in these variables to the stalks \emph{compatible}
+if the images commute with restrictions, a monomial containing an
+absent ray maps to zero, and multiplication by $\sum_i\ell(v_i)x_i$
+acts as multiplication by $\ell$ for every ambient linear form $\ell$.
+
+\begin{lemma}\label{lem:family}
+A compatible family taking $1$ to $1$ at zero exists. Every compatible
+family with value $a$ on $1$ at zero acts on the simplicial subfan as
+$a$ times the ordinary ray-polynomial map.
+\end{lemma}
+\begin{proof}
+Induct over the cones. At $\tau$, set all absent variables to zero.
+The polynomial ring on its rays is free over the polynomial ring on
+the span, since independent forms on the span map to independent
+linear combinations of the variables. Lift the prescribed images on
+the boundary of each homogeneous free generator by flabbiness, then
+extend by linearity over the ring on the span. On a simplicial cone,
+each present variable is itself a linear form on the span. Its degree-zero
+stalk consists of constants identified by restriction, giving the last
+assertion.
+\end{proof}
+\begin{lemma}\label{lem:iteration}
+Work on the faces of a cone and the faces of some of its pyramid
+extensions. Suppose projection by a face $\sigma$ of that cone takes
+all generators outside $\sigma$ to distinct extreme rays of the
+projected cones, with a unique representative on each ray of the
+projected fan. Fix a compatible family and a homogeneous polynomial
+$M_0$ of degree $p$ on the rays of $\sigma$. For a polynomial $Q$ on
+the remaining variables, apply the family to $M_0Q$, then use
+Lemma~\ref{lem:projection}. The maps so obtained on $Q$ are compatible
+on the projected fan. Their value on $1$ at zero is the selected
+functional applied to the reduced stalk image of $M_0$.
+\end{lemma}
+\begin{proof}
+A remaining generator is present in a cone containing $\sigma$
+exactly when its projection is present in the projected cone. This
+follows from the face correspondence in each cone, and uniqueness
+of representatives. The vanishing condition follows. A quotient
+linear form pulls back to one vanishing on $\sigma$, so multiplication
+has the required action. The degree shift cancels the degree of $M_0$.
+The value at zero follows from the construction.
+\end{proof}
+
+\section{Circuits and signs}
+
+A circuit is a minimally linearly dependent set of generators. Suppose
+that $\kappa$ is a nonsimplicial pointed cone all of whose proper faces
+are simplicial. Among the nonzero linear relations on its extreme ray
+generators, let $b$ be the least possible number of negative coefficients.
+We have $b\ge2$ by pointedness and extremality. A minimizing relation
+can be taken on a circuit. If another independent relation is supported
+on the same set, move along it until some coefficient first vanishes
+without changing the other signs. The negative count cannot increase.
+Iteration gives the assertion. On a minimizing circuit $C$ of length
+$l$ we have $b\le l/2$ by reversing the relation.
+\begin{lemma}\label{lem:circuit}
+In every degree $p<b$, on $\overline{\E(\kappa)}$ there is a functional
+which on ordinary boundary polynomials evaluates each ray variable
+at the corresponding coefficient of the chosen relation, zero off $C$.
+\end{lemma}
+\begin{proof}
+Every set $T$ of fewer than $b$ generators spans a simplex face.
+It is independent by the definition of $b$. Project the other generators
+modulo its span. Their convex hull does not contain zero, since this
+would give a relation with negative coefficients confined to $T$.
+Strict separation exposes the desired face.
+
+The boundary is simplicial, and its face ring therefore has no
+nonface relations in degrees below $b$. The substitution of the
+relation coefficients kills all ambient linear forms. In the given
+degree it defines a functional after reduction, as required by the
+reduced boundary isomorphism. The substitution need not respect
+the relations in higher degrees.
+\end{proof}
+
+Now fix a base $B$ and write $J=J(B)$, $L=|J|$, $c=\rk B$,
+$t=L-c$ and $s=(s_i)_{i\in J}$ for its vertex signs. We identify
+faces with their cones when taking linear spans and projections.
+In projections we keep the original scalings of the generators.
+
+\begin{lemma}\label{lem:blocks}
+There is a sign vector $y$ on $J$ realized by a vector in $W_J$
+nonzero throughout $J$. There are also disjoint circuit sets
+$C_1,\ldots,C_k$ arising in successive projections of $B$. On $C_j$
+of length $l_j$, the signs $s$ and $y$ disagree exactly at the $b_j$
+negative positions of a minimizing circuit in
+Lemma~\ref{lem:circuit}. Off the circuit sets the two strings agree
+except at $h$ positions, where $1\le k$ and $k+h\le t$.
+Each stage starts and ends with distinct extreme generators in the
+quotient, as required in Lemma~\ref{lem:iteration}.
+\end{lemma}
+\begin{proof}
+Begin with the zero face and successively enlarge the current face,
+always working modulo its span. Generators outside it project to
+nonzero vectors, since the current face is exposed.
+
+At the start of a stage the remaining projected generators are distinct
+extreme rays, one generator per ray. Unless none remain, they must
+be dependent. Otherwise each remaining generator would have zero
+coefficient in every original relation, making it a pyramid apex.
+Choose a minimal nonsimplicial face $\kappa$ of this quotient cone
+and a minimizing circuit $C_j$ as in Lemma~\ref{lem:circuit}.
+Record $y_i$ on the circuit as the sign of its relation coefficient
+multiplied by $s_i$, and set $y_i=s_i$ on the other generators of
+$\kappa$. Enlarge the current face to the inverse face of $\kappa$.
+
+While a remaining projected generator is redundant, including
+duplicates on a ray, choose one such generator $v_a$. Let $F$ be the
+smallest quotient face containing it. Then $v_a$ is a strictly positive
+combination of all the other generators in $F$. Indeed $v_a$ is in
+its relative interior and the others generate $F$, so subtract small
+positive multiples of them first. Enlarge to the inverse face of $F$,
+recording $y_i=s_i$ on the new positions except $y_a=-s_a$. This
+counts one exception. Repeat until no projected generator is redundant.
+This ends the stage.
+
+Each enlargement removes a dependent set in the current quotient.
+Thus the number of remaining generators minus their rank decreases
+by at least one at each enlargement. This proves termination and
+$k+h\le t$.
+To realize $y$ in $W_J$, associate a relation to each enlargement.
+For a redundancy step use the positive expression minus $v_a$.
+At a circuit step, the circuit lies in no proper face of $\kappa$.
+A positive sum of its generators is therefore in the relative interior.
+Subtract small positive multiples of all the other generators and
+express the result as a nonnegative combination of generators.
+Rearranging yields a relation with strictly positive coefficients
+outside the circuit and unrestricted coefficients on it. Add a small
+multiple of this relation to the circuit relation, preserving its signs.
+
+Convert each relation to unsigned coordinates by multiplying
+coefficients by the corresponding signs $s_i$. Lift it from its
+projection to $W_J$ by adding coefficients only on previous faces.
+Take a sum with successively smaller positive weights. At each
+coordinate the first nonzero occurrence determines the sign, exactly
+as recorded.
+\end{proof}
+
+\section{Counting extensions by negative classes}
+
+Let $\Gamma_B$ be the subfan of the fan projected by $B$ consisting
+of the images of its pyramid extensions. It is simplicial by the direct
+sum description. It contains the zero cone, and each ray has a unique
+original representative. Indeed the corresponding face one rank
+above $B$ adds exactly one generator. Let $R_B$ be the ordinary
+face ring of $\Gamma_B$ modulo the linear forms on its ambient
+space, of dimension $n=d-c$. Write $w_{B,q}=\dim (R_B)_q$.
+
+\begin{lemma}\label{lem:pyr}
+The number of pyramid extensions of $B$ satisfies
+\begin{equation}\label{eq:pyr}
+                       |\Gamma_B|\le \sum_q 2^{n-q} w_{B,q}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Partition the monomials of the unreduced face ring by their exact
+support. Its Hilbert series evaluated at $1/2$ counts the cones,
+since $\sum_{j\ge1}2^{-j}=1$. Lifts of a homogeneous basis of the
+reduction generate over the ambient polynomial ring, by induction
+on degree, giving \eqref{eq:pyr}. The reduction is finite dimensional.
+Indeed a monomial with a repeated variable can be expressed after
+reduction using only monomials with larger support. Use a linear form
+dual to that variable on its independent support and multiply by the
+monomial with one occurrence removed.
+\end{proof}
+
+Fix a compatible family on the radial fan as in
+Lemma~\ref{lem:family}, with value one at zero. Use $x_{+i}$ and
+$x_{-i}$ for the variables at $u_i$ and $-u_i$. Write $x_{s_i i}$
+for the selected variable on a signed base. Choose the data of
+Lemma~\ref{lem:blocks} and fix an index $a\in C_1$, called the anchor.
+Call $T\subseteq J$ admissible for the base with these choices if
+\[
+         T\subseteq\bigcup_{j=1}^k C_j,\qquad
+          |T\cap C_j|\le b_j-2\qquad(1\le j\le k).
+\]
+For any admissible $T$ set
+\[
+                   M_{s,T}=x_{s_a a}\prod_{i\in T}x_{s_i i}.
+\]
+The anchor may occur twice.
+
+\begin{lemma}\label{lem:test}
+There is a linear map from reduced global sections to $R_B$, of
+degree $-1-|T|$, with the following property. For any homogeneous
+polynomial $Q$ on the signed variables outside $J$, apply the
+compatible family to $M_{s,T} Q$ and reduce. The map takes this class
+to the ordinary class of $Q$ on $\Gamma_B$ times a fixed nonzero
+scalar. It kills classes represented by sections zero on all pyramid
+extensions of $B$.
+\end{lemma}
+\begin{proof}
+Restrict to the pyramid extensions and all their faces. Apply
+Lemma~\ref{lem:projection} at each stage of Lemma~\ref{lem:blocks},
+using for $\sigma$ the face reached at the end of the stage, in the
+projection at the start of the stage. Let $\kappa\le\sigma$ be the
+minimal nonsimplicial face selected at its start. As the functional
+on $\overline{\E(\sigma)}$ use restriction to $\overline{\E(\kappa)}$
+followed by Lemma~\ref{lem:circuit}, in degree
+\[
+                         p_j=|T\cap C_j|+\ind_{j=1}<b_j .
+\]
+The restriction descends because linear forms restrict to linear forms.
+
+The factor of $M_{s,T}$ used at this stage consists of exactly $p_j$
+variables on the circuit. Its ordinary evaluation is nonzero, including
+the case $p_j=0$. By Lemma~\ref{lem:iteration} the resulting family
+on the quotient is compatible with scalar at zero multiplied by this
+evaluation. Indeed, all redundant projected rays have been included in
+$\sigma$. Outside the original base we have only independent pyramid
+extensions. Consequently the required uniqueness of representatives
+holds throughout this procedure.
+
+At the end, Lemma~\ref{lem:family} on the simplicial fan $\Gamma_B$
+gives the desired ordinary map times the product of the nonzero
+scalars. The maps descend to reduced sections by
+Lemma~\ref{lem:projection}. Only stalks on the selected extensions
+and their faces were used.
+\end{proof}
+
+\subsection*{\color{charcoal}Separating rows}
+Fix a rank $c$ and some unsigned support $J$. A base on $J$ is
+determined by the row of signs $s$ of its vertices. Group these rows
+by $y$, anchor index and anchor sign, choosing the data once per row.
+All other choices, including the stages of projection, may vary.
+In one group fix any sign string $z$ on $J$ and set
+\[
+                        T_s=\{i\in J:s_i\ne z_i\}.
+\]
+Retain any collection of rows for which $T_s$ is admissible.
+For each retained row multiply $M_{s,T_s}$ by outside polynomials
+lifting a homogeneous basis of $R_B$. These exist because the rays of
+$\Gamma_B$ have unique outside representatives. Apply the compatible
+family and subtract the antipodal images, obtaining negative classes
+after reduction. All reflected terms vanish on every tested extension,
+by the common anchor factor. The unreflected terms of row $s$ vanish
+on the tested extensions of row $s'$ unless $T_s\subseteq T_{s'}$.
+Indeed if $i$ belongs to the first set but not the second then $s_i$
+and $s'_i$ are opposite, and the variable for the first sign is absent.
+Thus the classes are independent in each total degree. Test a purported
+relation on a row with inclusion-minimal $T_s$ among those with a
+nonzero coefficient. Only its own terms can remain, and
+Lemma~\ref{lem:test} separates them.
+
+We may also use several supports at once, with one group on each.
+Order the supports so that for each tested $B$ every later support
+misses $A(B)$. All classes from later supports vanish on that row,
+including the reflected terms, since both signs of the later anchor are
+absent. Taking the earliest support first in the preceding independence
+argument gives the same conclusion. Summing by \eqref{eq:budget}
+and \eqref{eq:pyr}, we obtain
+\begin{equation}\label{eq:sample}
+ E\ \ge\ \sum_B\sum_q 2^{d-|T_s|-q}w_{B,q}
+       \ \ge\ 2^c\sum_B2^{-|T_s|}|\Gamma_B|,
+\end{equation}
+where the sums are over these tested rows.
+
+\section{Random sign changes}
+
+Choose $z$ in each selected group by independently changing each
+sign of $y$ with probability $1/5$.
+\begin{lemma}\label{lem:probability}
+For a fixed row with $L$ vertices and excess $t=L-c$,
+\[
+       \mathbf E_z\bigl[2^{-|T_s|}\ind_{\{T_s\ {\rm admissible}\}}\bigr]
+               \ \ge\ (0.73)^L\,122^{-t},
+\]
+where the left side is the expectation over the sign changes.
+\end{lemma}
+\begin{proof}
+On a circuit of length $l$ with $b$ minority positions, meaning those
+where $s$ and $y$ differ, let $X$ be the number selected into $T_s$.
+We show
+\begin{equation}\label{eq:one}
+                 \mathbf E\bigl[2^{-X}\ind_{\{X\le b-2\}}\bigr]
+                     \ \ge\ \frac{2}{243}(0.73)^l .
+\end{equation}
+When $b\le3l/10$, retain only outcomes selecting no majority position
+and omitting two designated minority positions. Their contribution is
+\[
+              \frac19 (4/5)^{l-b}(3/5)^b\ge\frac19 (0.73)^l ,
+\]
+since $(4/5)^7(3/5)^3>(0.73)^{10}$.
+
+For $b\ge3l/10$ the unconstrained expectation of $2^{-X}$ equals
+\[
+ (9/10)^{l-b}(3/5)^b\ge(0.54)^{l/2}>(0.73)^l
+\]
+because $b\le l/2$. Under the probability tilted by this weight, the
+selection probabilities are $1/9$ on majority positions and $2/3$ on
+minority positions, independently. Omit two designated minority
+positions, at probability $1/9$. The remaining expected number is
+\[
+               (l-b)/9+2(b-2)/3\le25b/27-4/3\le(25/27)(b-1).
+\]
+By Markov's inequality the conditional probability of selecting at
+most $b-2$ is at least $2/27$, proving \eqref{eq:one}.
+
+Outside the circuits no position may be selected. The probability
+of omission is $4/5$ on ordinary positions and $1/5$ on the $h$
+exceptional ones. Multiplication gives the result because $k+h\le t$,
+$2/243\ge1/122$ and $1/5\ge0.73/122$.
+\end{proof}
+
+\section{Local counting and proof of the theorem}
+
+Fix a rank $c$ occurring among the bases and assume the hypothesis
+of Theorem~\ref{thm:local}. We have $c\ge1500$. Put
+$r=\lfloor c/1500\rfloor$. In this section $r$ is a bound for the local
+dimensions $R(B)$ at this rank. In particular every support at this rank
+has $L\le c+r$.
+
+\begin{lemma}\label{lem:number}
+For a fixed base $B$ of rank $c$, the number of distinct rank-$c$
+base supports meeting $A(B)$ is at most
+\[
+                         \left(\frac{e(c+2r)}r\right)^r .
+\]
+On any one support the number of groups is at most
+$4c(e(c+r)/r)^r$.
+\end{lemma}
+\begin{proof}
+Let $W$ be the sum defining $R(B)$. For each counted support $J$
+the space $W_J$ is cut out in $W$ by vanishing on the coordinates
+outside $J$. At most $r$ of these equations suffice. Furthermore $J$
+is the union of the supports of all vectors in $W_J$, because a base has
+no pyramid apex.
+Sample all indices independently with probability $p=r/(c+2r)$.
+If the sample includes the selected equations and avoids $J$, the
+corresponding vanishing equations recover $W_J$ and hence $J$.
+These events are disjoint for distinct $J$. Each has probability at least
+\[
+                  p^r(1-p)^{c+r}\ge(p/e)^r ,
+\]
+which gives the first assertion.
+
+The templates $y$ on $J$ are signs of vectors of $W_J$ nonzero
+on all of $J$. Their number is bounded by the number of regions of
+$L$ hyperplanes in at most $r$ dimensions, hence at most
+$\sum_{i=0}^r\binom Li$. Indeed each newly inserted hyperplane
+divides at most the number of regions induced on it by its predecessors.
+The sum is at most $(eL/r)^r$ by evaluating the binomial expansion at
+$r/L$. The anchor choice costs at most $2L\le4c$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:local}]
+Order all distinct rank-$c$ base supports uniformly at random. Include a
+row $B$ for consideration only when its own support comes last among
+the supports meeting $A(B)$. Independently select a uniform group on
+each support and apply the random sign changes of
+Lemma~\ref{lem:probability}. Retain the rows that pass the order
+condition, belong to the selected group, and have admissible $T_s$.
+The resulting rows satisfy the ordering requirement for
+\eqref{eq:sample}.
+
+With $K_r=(e(c+2r)/r)^r$, taking expectations and using
+Lemmas~\ref{lem:probability} and \ref{lem:number} gives
+\[
+       E\ \ge\
+       \frac{2^c(0.73)^{c+r}122^{-r}}{4cK_r(e(c+r)/r)^r}
+          \sum_{B:\,\rk B=c}|\Gamma_B|.
+\]
+Each extension contributes at most
+$2^{c/2}\binom{c+r}r\le 2^{c/2}(e(c+r)/r)^r$ by \eqref{eq:bayer}.
+Consequently the contribution to \eqref{eq:cost} from this rank of
+base is at most
+\begin{equation}\label{eq:tail}
+       E\cdot 4c
+       \left[\frac{122e^3}{0.73}\left(\frac cr+2\right)^3\right]^r
+       \left(\frac1{0.73\sqrt2}\right)^c .
+\end{equation}
+Here $122e^3/0.73<4000$ and $1/(0.73\sqrt2)<0.969$. For $x\ge1500$,
+\[
+                     4000(x+2)^3<(1.021)^x.
+\]
+This holds at $1500$ by integer powers, and the logarithmic
+derivative on the right is at least $21/1021>3/1502$.
+Since $0.969\cdot1.021<0.99$, the sum of \eqref{eq:tail} over
+all ranks is bounded by $E$ times
+\[
+       \sum_{c\ge1500}4c(0.99)^c
+                =4(0.99)^{1500}(150000+9900)<1/5 .
+\]
+Thus $N(P)\ge3^d+4E/5$, proving the result with the equality
+statement from Section~3.
+\end{proof}
+
+\noindent
+The estimate concerns only the rank of the nonpyramid base. For an
+arbitrary centrally symmetric polytope, applying the same proof just
+to bases with $c\ge1500 R(B)$ bounds their aggregate contribution by
+$E/5$. No such bound on the remaining bases is established here.
+\section*{What has been checked}
+
+The repository \url{https://github.com/macklpgr/local-dependencies} has two programs in exact arithmetic. The first, \texttt{check/bounds.py}, verifies the numerical inequalities of the last two sections. The second, \texttt{check/classes.py}, takes 224 centrally symmetric polytopes of dimensions three to seven with 1{,}722 bases. It confirms the identities \eqref{eq:cost} and \eqref{eq:budget}, Bayer's bound, Lemmas~\ref{lem:blocks} and~\ref{lem:pyr}, and that the number of negative classes constructed in Section~6 never exceeds $H^-_j$. These examples are far below the ranks of at least $1500$ in the theorems, so they test the method and not the theorems themselves. There is no Lean proof. The argument depends on the cited results on combinatorial intersection cohomology, among them hard Lefschetz for real polytopes and Braden's remark that Bayer's bound holds for them.
+
+\section*{Contributions and use of AI}
+
+The mathematics was found and written by AI systems run by Mack Grenfell. GPT-6.3 Astra, working in Codex, found the theorems and proofs, wrote the text and the first program. Claude Opus~5.6 read the proof again line by line against the cited sources, wrote the second program and edited this version. No person has checked the proofs, and the paper has not been peer reviewed.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{acn} A.~A'Campo-Neuen.
+Lower bounds for the generalized $h$-vectors of centrally symmetric
+polytopes. \href{https://arxiv.org/abs/math/0301303}{arXiv:math/0301303}.
+
+\bibitem{bayer} M.~M.~Bayer.
+An upper bound theorem for rational polytopes.
+\emph{Journal of Combinatorial Theory, Series A} \textbf{83} (1998), 141--145.
+
+\bibitem{braden} T.~Braden.
+Remarks on the combinatorial intersection cohomology of fans.
+\href{https://arxiv.org/abs/math/0511488v4}{arXiv:math/0511488v4}.
+
+\bibitem{dlf} J.~A.~De Loera, E.~Fang, S.~Guo, J.~Lu, S.~Morales,
+Y.~Yao and H.~Zheng. A short certified proof of Kalai's $3^d$
+conjecture in dimension five.
+\href{https://arxiv.org/abs/2612.32282v1}{arXiv:2612.32282v1}.
+\bibitem{kalai} G.~Kalai.
+The number of faces of centrally-symmetric polytopes.
+\emph{Graphs and Combinatorics} \textbf{5} (1989), 389--391.
+\dto{10.1007/BF01788696}.
+
+\bibitem{karu} K.~Karu.
+Hard Lefschetz theorem for nonrational polytopes.
+\href{https://arxiv.org/abs/math/0112087v4}{arXiv:math/0112087v4}.
+
+\bibitem{sanyal} R.~Sanyal and M.~Winter.
+Kalai's $3^d$ conjecture for unconditional and locally anti-blocking
+polytopes. \href{https://arxiv.org/abs/2308.02909v3}{arXiv:2308.02909v3}.
+\end{thebibliography}
+\end{document}

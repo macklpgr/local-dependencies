@@ -1,0 +1,1 @@
+All rational checks passed for the cutoff c >= 1500r.
