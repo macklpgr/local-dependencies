@@ -8,7 +8,7 @@ Nothing is assumed about the larger faces. For a fixed r the condition concerns 
 
 The proof compares the ordinary face count with the toric h-vector. Each nonsimplex face makes the two differ. The paper builds enough classes on which central symmetry acts by −1 to pay for that difference, with random sign changes to keep them independent.
 
-- The paper: [PDF](paper/main.pdf), [source](paper/main.tex)
+- The paper: [PDF](paper/main.pdf), [source](paper/main.tex), [Hexagon 2612.10359](https://hexagonmath.org/2612.10359), [interactive page](https://onlytheorems.com/paper/local-dependencies)
 - Tests: [bounds.py](check/bounds.py), [classes.py](check/classes.py)
 
 ## Check it yourself
